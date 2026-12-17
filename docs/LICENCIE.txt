@@ -1,0 +1,78 @@
+DLHÁČE   /   POSLEDNÁ 33
+Údaje, autori a licencie
+
+Mapa
+© Prispievatelia OpenStreetMap
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+Databáza priestorových prvkov pochádza z OpenStreetMap.
+Obsahuje aj ručné úpravy. Výrez ulíc, trás, pôdorysov a vybraných
+bodov v súbore streets.json.gz je dostupný pod Open Database License 1.0.
+Zdrojové geografické dáta boli prevedené na metre vzhľadom na stred
+48.151° N, 17.053° E. Os X smeruje na východ, druhá os na juh.
+Údaje sa používajú na zostavenie herného prostredia aj hernej mapy.
+
+Výškopis
+ÚGKK SR, DMR 5.0 a DMP 1.0, prvý cyklus leteckého laserového skenovania
+https://www.gku.sk/geoportal/zbgis/lls/poskytovanie/
+Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+Výrez, zmena súradnicovej sústavy, interpolácia a zjednodušenie výšok.
+V hre sú upravené najmä sklony chodníkov, úrovne ciest, schodiská
+a priechody pod domami. Výška striech je odhadnutá zo skenu povrchu.
+
+Fotografické materiály povrchov
+Poly Haven, CC0 1.0
+https://polyhaven.com/license
+https://creativecommons.org/publicdomain/zero/1.0/
+https://polyhaven.com/a/asphalt_04
+https://polyhaven.com/a/worn_asphalt
+https://polyhaven.com/a/concrete_pavers
+https://polyhaven.com/a/concrete_wall_004
+https://polyhaven.com/a/grey_plaster_02
+https://polyhaven.com/a/leafy_grass
+https://polyhaven.com/a/pine_bark
+https://polyhaven.com/a/wood_table_001
+https://polyhaven.com/a/red_brick
+https://polyhaven.com/a/fir_tree_01
+
+Písmo
+Barlow Condensed © The Barlow Project Authors
+IBM Plex Mono © IBM Corp.
+Obe rodiny používajú SIL Open Font License 1.1.
+Úplné znenie je v súboroch Barlow-OFL.txt a PlexMono-OFL.txt.
+
+Engine
+Godot Engine, licencie a informácie o autoroch sú v súbore Godot.txt.
+
+Herné modely, materiály, animácie, kresby, hudba a zvukové efekty
+vznikli pre túto hru. Odrazy okolia sú vypočítané z virtuálnej scény.
+Fotografie ulíc a zábery Street View slúžili ako vizuálne predlohy.
+V aplikácii nie sú uložené snímky z fotografických galérií ani z Google Maps.
+
+Interiér a terasa Rotundy sú umeleckou rekonštrukciou podľa videí
+https://www.youtube.com/watch?v=mHmoJ4dbCJo
+https://www.youtube.com/watch?v=GOlHBmhbfIk
+Hlavu statického čašníka som vymodeloval podľa portrétu, ktorý hráč
+poskytol na účely hry. Samotný portrét sa v aplikácii nenachádza.
+Táto predloha nepatrí do súboru materiálov CC0. Oblek, postava, predmety
+v prevádzke aj hudba v salóniku vznikli pre túto hru.
+
+Skokan, Siréna, Revízor, Plazivec, Lovec, Lezec a Baran sú vymyslené postavy
+vytvorené v Blenderi. Ďalšie dva modely, kuriéra a postavu v pršiplášti,
+vytvára rovnaký postup. Masky škvŕn a kvapiek sú procedurálne. Zvuky útokov
+a zásahov vznikli syntézou v súboroch art/mutation_audio.py a art/rupture_audio.py.
+Oddelené časti modelov pri výbuchoch sú pôvodné diela z art/fragments.py.
+Prostredie, postavy, zvuky a mechaniky boja nepoužívajú herné súbory
+iných strieľačiek.
+
+Ide o fiktívny príbeh. Evidenčné čísla áut sú vymyslené.
+Dopravný scenár neslúži na plánovanie skutočnej cesty.
+
+Nočný rozvoz používa vlastné modely a grafiku z art/rozvoz.py a src/krabica.py, hudbu a zvuky z art/pec.py.
+
+Autorom vytvorené modely výbavy a ich súčasti sú v art/uv.py a art/arcade.py.
+Štítky vznikli v src/stamps.py, priestorová textúra dymu v src/vapour.py.
+Zvuky vytvárajú okrem iného art/arcade_audio.py, art/resonance.py a art/spectrum_audio.py.
+Hudba pri obrane vysielačov a zvuk spustenia prenosu sú pôvodné
+syntetizované nahrávky vytvorené pre túto hru v art/frequency.py.
