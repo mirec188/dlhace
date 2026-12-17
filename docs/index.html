@@ -19,8 +19,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="ikona.svg">
   <link rel="preload" href="fonts/BarlowCondensed-ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <script defer src="site.js"></script>
+  <link rel="stylesheet" href="style.css?v=0161b">
+  <script defer src="site.js?v=0161b"></script>
 </head>
 <body>
 <a class="skip" href="#stiahnut">Preskočiť na stiahnutie</a>
@@ -55,7 +55,7 @@
       <p class="mark">Zombie FPS <i></i> <span>Pre jedného hráča</span><span class="short">Sólo</span></p>
       <h1>DLHÁČE <span>POSLEDNÁ <b>33</b></span></h1>
       <p class="hook">Na Hany Meličkovej čaká posledná tridsaťtrojka. Spojazdni tri vysielače a prebi sa k nej cez hordy zombíkov.</p>
-      <div class="downloads" id="stiahnut">
+      <div class="downloads" id="stiahnut" role="group" aria-label="Stiahnuť hru">
         <a class="get windows" href="https://github.com/mirec188/dlhace/releases/download/v0.16.1/Dlhace-0.16.1-Windows-x64.zip" aria-label="Stiahnuť pre Windows x64, ZIP, 173 MB">
           <svg aria-hidden="true"><use href="#win"/></svg><span>Windows<small>x64 · 173 MB</small></span><svg aria-hidden="true"><use href="#download"/></svg>
         </a>
@@ -63,7 +63,11 @@
           <svg aria-hidden="true"><use href="#mac"/></svg><span>macOS<small>Universal · 193 MB</small></span><svg aria-hidden="true"><use href="#download"/></svg>
         </a>
       </div>
-      <div class="version"><a href="https://github.com/mirec188/dlhace/releases/tag/v0.16.1">v0.16.1</a><i></i>Zadarmo<i></i>Offline<i></i><a href="#instalacia">Ako spustiť hru</a></div>
+      <div class="version">
+        <a href="https://github.com/mirec188/dlhace/releases/tag/v0.16.1">v0.16.1</a><i></i>Zadarmo<i></i>Offline
+        <a href="#instalacia">Ako spustiť hru</a>
+      </div>
+      <p class="notice" hidden></p>
     </div>
   </div>
   <div class="wrap under">
@@ -143,7 +147,7 @@
     <details id="macos">
       <summary>macOS <span>Apple Silicon aj Intel</span></summary>
       <p>Rozbaľ ZIP, presuň <strong>Dlhace.app</strong> do priečinka Aplikácie a otvor ju. V jednom balíku sú obe architektúry.</p>
-      <p>Aplikácia má miestny podpis ad hoc a neprešla notarizáciou od Apple. Ak macOS spustenie zablokuje, pozri si <a href="https://support.apple.com/sk-sk/guide/mac-help/mh40616/mac">postup od Apple</a>. Pokračuj iba vtedy, ak zdroju dôveruješ.</p>
+      <p>Aplikácia má miestny podpis ad hoc a neprešla notarizáciou od Apple. Pri prvom spustení môže macOS hru zablokovať. Ak dôveruješ zdroju a chceš pokračovať, pozri si <a href="https://support.apple.com/sk-sk/guide/mac-help/mh40616/mac">postup od Apple pre aplikácie od neznámych vývojárov</a>.</p>
     </details>
     <details>
       <summary>Čo potrebujem na hranie?</summary>
@@ -171,6 +175,7 @@
     <video controls playsinline preload="none" poster="media/ukazka.webp" aria-label="Zostrih z hry Dlháče 0.16.0" hidden></video>
     <div class="full-photo" hidden><img alt=""><button type="button" class="prev" aria-label="Predošlý záber"><svg aria-hidden="true"><use href="#arrow"/></svg></button><button type="button" class="next" aria-label="Ďalší záber"><svg aria-hidden="true"><use href="#arrow"/></svg></button></div>
     <p class="caption"></p>
+    <a class="direct" href="media/ukazka.mp4" hidden>Otvoriť video priamo vo formáte MP4 ↗</a>
   </div>
 </dialog>
 </body>

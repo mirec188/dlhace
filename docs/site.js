@@ -10,8 +10,18 @@ const heading = one('#mediaTitle');
 const label = one('.caption');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 let current = 0;
-const mac = /Mac/i.test(navigator.userAgentData?.platform || navigator.platform) && navigator.maxTouchPoints < 2;
-if (mac) one('.downloads').classList.add('mac-first');
+const platform = navigator.userAgentData?.platform || navigator.platform;
+const mac = /Mac/i.test(platform) && navigator.maxTouchPoints < 2;
+const windows = /Win/i.test(platform);
+if (mac) {
+  one('.downloads').classList.add('mac-first');
+  one('.downloads').prepend(one('.apple'));
+}
+if (mac || windows) {
+  const hint = one('.notice');
+  hint.textContent = mac ? 'Hra nemá notarizáciu od Apple. macOS ju môže zablokovať.' : 'Windows môže pri prvom spustení upozorniť na chýbajúci podpis.';
+  hint.hidden = false;
+}
 
 function fitStop(active) {
   if (strip.scrollWidth <= strip.clientWidth) return;
@@ -91,6 +101,7 @@ gallery.addEventListener('click', event => {
   if (!normalClick(event) || !dialog.showModal) return;
   event.preventDefault();
   player.hidden = true;
+  one('.direct').hidden = true;
   full.hidden = false;
   dialog.showModal();
   showStop(current);
@@ -100,16 +111,13 @@ one('.trailer').addEventListener('click', event => {
   event.preventDefault();
   full.hidden = true;
   player.hidden = false;
+  one('.direct').hidden = false;
   heading.textContent = 'Dlháče · Masaker';
   label.textContent = 'Zostrih z hry 0.16.0 · Obsahuje krv a násilie.';
   dialog.showModal();
   player.src = event.currentTarget.href;
   player.play().catch(() => {
-    if (!dialog.open || !player.error) return;
-    const link = document.createElement('a');
-    link.href = one('.trailer').href;
-    link.textContent = 'Otvoriť ukážku priamo vo formáte MP4 ↗';
-    label.replaceChildren(link);
+    if (dialog.open && player.error) label.textContent = 'Video sa nepodarilo načítať. Obsahuje krv a násilie.';
   });
 });
 one('.close').addEventListener('click', () => dialog.close());

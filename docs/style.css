@@ -55,9 +55,11 @@ h1 b{display:inline-flex;align-items:center;justify-content:center;letter-spacin
 .windows, .mac-first .apple{order:-1;background:var(--amber);color:var(--ink);border-color:var(--amber)}
 .mac-first .windows{order:0;background:#091923e0;color:var(--paper);border-color:#a2bdc7a6}
 .get:hover,.mac-first .get:hover{background:#ffcf80;color:var(--ink);border-color:#ffcf80}
-.version{gap:11px;color:var(--light);padding-top:7px;letter-spacing:.01em}
+.version{gap:11px;color:var(--light);padding-top:7px;letter-spacing:.01em;width:min(100%,520px)}
+.notice{font-size:13px;font-weight:400;line-height:1.45;color:#d1dfe2;max-width:520px;text-wrap:pretty}
+.direct{display:block;color:var(--amber);font-size:14px;padding:0 20px 14px;text-decoration:underline;text-underline-offset:4px}
 .version i,.checks i,.where i{color:var(--amber);width:3px;height:3px}
-.version a:last-child{text-decoration:underline;text-underline-offset:4px;text-decoration-color:#8fadb6}
+.version a:last-child{margin-left:auto;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#8fadb6}
 .under{padding-bottom:clamp(32px,5.6vh,82px)}
 .trailer,.where{gap:16px;font:800 24px/1.1 var(--bold)}
 .trailer em{margin-left:7px;color:var(--amber);font-size:14px}
@@ -132,6 +134,7 @@ dialog::backdrop{background:#02070bed}
 .bar h2{margin:0;font-size:26px}
 .close{width:40px;height:40px;border-color:transparent}
 .caption{font-size:14px;color:var(--light)}
+video:not([hidden]){max-height:calc(94dvh - 170px)}
 video,.full-photo img{display:block;aspect-ratio:16/9;width:100%;max-height:calc(94dvh - 134px);object-fit:contain;background:#000}
 .full-photo{position:relative}
 .full-photo button{position:absolute;top:50%;transform:translateY(-50%);background:#07131ccc}
@@ -163,7 +166,8 @@ video:focus-visible{outline-offset:-3px}
   .downloads{gap:9px}
   .get{gap:10px;font-size:25px;padding:14px;min-height:71px}
   .get small{font-size:10px}
-  .get svg:last-child{display:none}
+  .get{position:relative}
+  .get svg:last-child{display:block;position:absolute;top:17px;right:13px;width:16px;height:16px}
   .hook{font-size:17px}
   .version{font-size:11px}
   .gallery{grid-template-columns:27% 1fr}
@@ -189,9 +193,9 @@ video:focus-visible{outline-offset:-3px}
   .intro{width:100%}
   h1{font-size:clamp(92px,15.7vw,118px);margin-top:22px}
   .hook{width:66%;margin-top:33px;max-width:410px;font-size:17px}
-  .downloads{max-width:458px}
+  .downloads,.version,.notice{max-width:458px}
   .get{padding:15px 16px}
-  .get svg:last-child{display:block}
+  .get svg:last-child{position:static}
   .version{gap:11px}
   .under{padding-bottom:44px}
   .where{display:none}
@@ -238,10 +242,11 @@ video:focus-visible{outline-offset:-3px}
   h1{font-size:clamp(78px,20.5vw,120px);margin-top:15px;text-shadow:0 2px 18px #04142270}
   h1 b{text-shadow:none}
   .hook{width:100%;margin:clamp(44px,11vw,72px) 0 23px;font-size:16px}
-  .downloads{max-width:100%}
+  .downloads,.version,.notice{max-width:100%}
   .get{padding:15px 12px;gap:10px;min-height:69px;font-size:23px}
   .get svg:first-child{width:23px;height:23px}
-  .get svg:last-child{display:none}
+  .get{position:relative}
+  .get svg:last-child{display:block;position:absolute;top:17px;right:13px;width:16px;height:16px}
   .get small{font-size:clamp(9.8px,2.59vw,11.5px)}
   .version{font-size:11px;gap:9px}
   .trailer{font-size:22px;gap:12px}
@@ -259,6 +264,8 @@ video:focus-visible{outline-offset:-3px}
   :root{--gutter:5vw}
   nav{gap:13px;font-size:12px}
   .get{padding:12px 9px;gap:7px}
+  .get svg:last-child{top:16px;right:8px;width:14px;height:14px}
+  .notice{font-size:12px}
   .get svg:first-child{width:20px;height:20px}
   .get small{font-size:8.7px}
   .version{gap:7px;font-size:9.75px}
@@ -267,6 +274,10 @@ video:focus-visible{outline-offset:-3px}
   .route a{font-size:18px}
   .slide-controls button{width:39px;height:39px}
   .intro .mark{font-size:10px}
+}
+@media(max-width:350px){
+  .get{font-size:21px}
+  .get svg:last-child{right:7px;top:17px}
 }
 @media(min-width:761px) and (max-height:805px){
   .top{height:74px}
