@@ -1,0 +1,58 @@
+name: Skúška vydania na Windows
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Číslo vydania
+        type: string
+        required: true
+      sha256:
+        description: Očakávaný SHA-256 archívu
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  hra:
+    name: Spustenie na Windows x64
+    runs-on: windows-2022
+    timeout-minutes: 18
+    steps:
+      - name: Stiahnuť ZIP a overiť odtlačok
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+          EXPECTED: ${{ inputs.sha256 }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:VERSION -notmatch '^\d+\.\d+\.\d+$' -or $env:EXPECTED -notmatch '^[A-Fa-f0-9]{64}$') { throw 'Neplatný vstup' }
+          $archive = "Dlhace-$($env:VERSION)-Windows-x64.zip"
+          gh release download "v$env:VERSION" --repo "$env:GITHUB_REPOSITORY" --pattern $archive
+          if ($LASTEXITCODE -ne 0) { throw 'Sťahovanie zlyhalo' }
+          $actual = (Get-FileHash -Algorithm SHA256 -LiteralPath $archive).Hash
+          if ($actual -ne $env:EXPECTED) { throw 'Nesúhlasí SHA-256' }
+          Write-Host "SHA-256 $actual"
+          Expand-Archive -LiteralPath $archive -DestinationPath $env:RUNNER_TEMP
+      - name: Skontrolovať hru bez grafickej karty
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $folder = Join-Path $env:RUNNER_TEMP 'Dlhace'
+          $exe = Join-Path $folder 'Dlhace.exe'
+          if (-not (Test-Path -LiteralPath $exe)) { throw 'Chýba Dlhace.exe' }
+          foreach ($suite in 'functional','arena','arsenal','practice','mutations','explosions','blood','waves','mission') {
+            $out = (Join-Path $env:RUNNER_TEMP $suite).Replace('\','/')
+            New-Item -Path $out -ItemType Directory -Force | Out-Null
+            $argsGame = @('--headless','--audio-driver','Dummy','--fixed-fps','60','--quit-after','44000','--log-file',"$out/hra.log",'--',"--selftest=$out","--suite=$suite")
+            $process = Start-Process -FilePath $exe -WorkingDirectory $folder -ArgumentList $argsGame -Wait -PassThru
+            $report = Get-Content -LiteralPath "$out/hra.log" -Raw
+            Write-Host "$suite / $($process.ExitCode)"
+            if ($process.ExitCode -ne 0 -or $report -notmatch '(?m)^QA RESULT ([1-9][0-9]*)/\1 failures 0\s*$' -or $report -match 'ERROR|FAIL ') {
+              Write-Host ($report -split "`n" | Select-Object -Last 25 | Out-String)
+              throw "Chyba v teste $suite"
+            }
+            Write-Host ($Matches[0])
+          }
